@@ -1,0 +1,96 @@
+﻿<Window x:Class="ShopApp.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование товара"
+        Height="720" Width="500"
+        WindowStartupLocation="CenterScreen">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+        <StackPanel Margin="20">
+
+            <TextBlock x:Name="TxtTitle"
+                       Text="Добавление товара"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Margin="0,0,0,15"/>
+
+            <Border BorderBrush="#DDDDDD"
+                    BorderThickness="1"
+                    Width="200"
+                    Height="150"
+                    HorizontalAlignment="Left"
+                    Margin="0,0,0,10">
+
+                <Image x:Name="ImgPreview"
+                       Stretch="Uniform"/>
+
+            </Border>
+
+            <TextBlock Text="Название"/>
+
+            <TextBox x:Name="TxtName"
+                     Margin="0,0,0,10"/>
+
+            <TextBlock Text="Описание"/>
+
+            <TextBox x:Name="TxtDescription"
+                     Height="60"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     Margin="0,0,0,10"/>
+
+            <TextBlock Text="Цена"/>
+
+            <TextBox x:Name="TxtPrice"
+                     Margin="0,0,0,10"/>
+
+            <TextBlock Text="Количество"/>
+
+            <TextBox x:Name="TxtStock"
+                     Margin="0,0,0,10"/>
+
+            <!-- Добавление скидки -->
+            <TextBlock Text="Скидка (%)"/>
+
+            <TextBox x:Name="TxtDiscount"
+                     Text="0"
+                     Margin="0,0,0,10"/>
+
+            <TextBlock Text="Категория"/>
+
+            <ComboBox x:Name="CmbCategory"
+                      DisplayMemberPath="Name"
+                      Margin="0,0,0,10"/>
+
+            <TextBlock Text="Путь к изображению"/>
+
+            <DockPanel Margin="0,0,0,10">
+
+                <Button Content="Обзор..."
+                        DockPanel.Dock="Right"
+                        Width="80"
+                        Click="BrowseImage_Click"/>
+
+                <TextBox x:Name="TxtImagePath"
+                         Margin="0,0,5,0"
+                         TextChanged="TxtImagePath_TextChanged"/>
+
+            </DockPanel>
+
+            <CheckBox x:Name="ChkActive"
+                      Content="Товар активен"
+                      IsChecked="True"
+                      Margin="0,0,0,15"/>
+
+            <Button Content="Сохранить"
+                    Background="#4CAF50"
+                    Foreground="White"
+                    Padding="10,5"
+                    Click="Save_Click"/>
+
+        </StackPanel>
+
+    </ScrollViewer>
+
+</Window>

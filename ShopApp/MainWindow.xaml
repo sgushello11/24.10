@@ -1,0 +1,231 @@
+﻿<Window x:Class="ShopApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ShopApp"
+        Title="Магазин электроники"
+        Height="700" Width="1150"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <local:ImageHelper x:Key="ImageConverter"/>
+    </Window.Resources>
+
+    <Grid Margin="15">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Каталог товаров"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   Margin="0,0,0,15"/>
+
+        <!-- Поиск и фильтрация -->
+        <WrapPanel Grid.Row="1" Margin="0,0,0,15">
+
+            <TextBlock Text="Поиск:"
+                       VerticalAlignment="Center"/>
+
+            <TextBox x:Name="SearchBox"
+                     Width="130"
+                     Margin="5"
+                     TextChanged="SearchBox_TextChanged"/>
+
+            <TextBlock Text="Категория:"
+                       VerticalAlignment="Center"/>
+
+            <ComboBox x:Name="CategoryFilter"
+                      Width="130"
+                      Margin="5"
+                      DisplayMemberPath="Name"
+                      SelectionChanged="CategoryFilter_SelectionChanged"/>
+
+            <TextBlock Text="Сортировка:"
+                       VerticalAlignment="Center"/>
+
+            <ComboBox x:Name="SortBox"
+                      Width="180"
+                      Margin="5"
+                      SelectionChanged="SortBox_SelectionChanged">
+
+                <ComboBoxItem Content="По умолчанию"
+                              IsSelected="True"/>
+
+                <ComboBoxItem Content="Цена по возрастанию"/>
+
+                <ComboBoxItem Content="Цена по убыванию"/>
+
+                <ComboBoxItem Content="По рейтингу"/>
+
+            </ComboBox>
+
+            <!-- Фильтрация скидок -->
+            <CheckBox x:Name="DiscountFilter"
+                      Content="Со скидкой"
+                      Margin="10,5"
+                      VerticalAlignment="Center"
+                      Checked="DiscountFilter_Changed"
+                      Unchecked="DiscountFilter_Changed"/>
+
+            <Button Content="Корзина"
+                    Background="Orange"
+                    Foreground="White"
+                    Padding="10,5"
+                    Margin="5"
+                    Click="OpenCart_Click"/>
+
+            <Button Content="Админ"
+                    Background="#607D8B"
+                    Foreground="White"
+                    Padding="10,5"
+                    Margin="5"
+                    Click="OpenAdmin_Click"/>
+
+        </WrapPanel>
+
+        <!-- Вывод товаров -->
+        <ScrollViewer Grid.Row="2"
+                      VerticalScrollBarVisibility="Auto">
+
+            <ItemsControl x:Name="ProductsList">
+
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+
+                    <DataTemplate>
+
+                        <Border BorderBrush="#DDDDDD"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Width="240"
+                                Margin="8"
+                                Padding="10">
+
+                            <StackPanel>
+
+                                <Image Source="{Binding ImagePath,
+                                       Converter={StaticResource ImageConverter}}"
+                                       Height="160"
+                                       Stretch="Uniform"/>
+
+                                <TextBlock Text="{Binding Category.Name}"
+                                           Foreground="Gray"
+                                           Margin="0,5"/>
+
+                                <TextBlock Text="{Binding Name}"
+                                           FontSize="16"
+                                           FontWeight="Bold"
+                                           TextWrapping="Wrap"/>
+
+                                <!-- Старая цена -->
+                                <TextBlock Text="{Binding Price,
+                                           StringFormat={}{0:C},
+                                           ConverterCulture=ru-RU}"
+                                           Foreground="Gray"
+                                           TextDecorations="Strikethrough">
+
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding DiscountPercent}"
+                                                             Value="0">
+                                                    <Setter Property="Visibility"
+                                                            Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+
+                                </TextBlock>
+
+                                <!-- Скидка -->
+                                <TextBlock Foreground="Red">
+
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding DiscountPercent}"
+                                                             Value="0">
+                                                    <Setter Property="Visibility"
+                                                            Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+
+                                    <Run Text="Скидка: "/>
+                                    <Run Text="{Binding DiscountPercent,
+                                               Mode=OneWay,
+                                               StringFormat=0.##}"/>
+                                    <Run Text="%"/>
+
+                                </TextBlock>
+
+                                <!-- Новая цена -->
+                                <TextBlock Text="{Binding FinalPrice,
+                                           StringFormat={}{0:C},
+                                           ConverterCulture=ru-RU}"
+                                           FontSize="18"
+                                           Foreground="DarkRed"
+                                           FontWeight="Bold"/>
+
+                                <TextBlock Foreground="Green"
+                                           Margin="0,5">
+
+                                    <Run Text="В наличии: "/>
+                                    <Run Text="{Binding StockQuantity,
+                                               Mode=OneWay}"/>
+
+                                </TextBlock>
+
+                                <!-- Рейтинг -->
+                                <TextBlock Foreground="DarkOrange"
+                                           FontWeight="Bold">
+
+                                    <Run Text="★ Рейтинг: "/>
+                                    <Run Text="{Binding AverageRating,
+                                               Mode=OneWay,
+                                               StringFormat=F1}"/>
+                                    <Run Text=" / 5"/>
+
+                                </TextBlock>
+
+                                <Button Content="Подробнее"
+                                        Margin="0,8,0,4"
+                                        Click="Details_Click"
+                                        Tag="{Binding}"/>
+
+                                <Button Content="Отзывы"
+                                        Margin="0,0,0,4"
+                                        Click="Reviews_Click"
+                                        Tag="{Binding}"/>
+
+                                <Button Content="В корзину"
+                                        Background="#4CAF50"
+                                        Foreground="White"
+                                        Click="AddToCart_Click"
+                                        Tag="{Binding}"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+                    </DataTemplate>
+
+                </ItemsControl.ItemTemplate>
+
+            </ItemsControl>
+
+        </ScrollViewer>
+
+    </Grid>
+
+</Window>
